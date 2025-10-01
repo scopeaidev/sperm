@@ -1,26 +1,254 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+  /* Design System Colors */
+  --color-hot-pink: #EB57A4;
+  --color-accent-yellow: #FFD447;
+  --color-cyan: #42C6F0;
+  --color-ink: #1B1B1F;
+  --color-bg-gradient-start: #BBA6FF;
+  --color-bg-gradient-end: #7AD3FF;
+  
+  /* Design System Shape */
+  --corner-radius: 24px;
+  --corner-radius-pill: 9999px;
+  
+  /* Design System Elevation */
+  --elevation-low: 0 4px 8px rgba(0, 0, 0, 0.12), 0 2px 4px rgba(0, 0, 0, 0.08);
+  --elevation-medium: 0 6px 12px rgba(0, 0, 0, 0.15), 0 3px 6px rgba(0, 0, 0, 0.1);
+  --elevation-high: 0 8px 16px rgba(0, 0, 0, 0.18), 0 4px 8px rgba(0, 0, 0, 0.12);
+  
+  /* Design System Typography */
+  --font-heading-size: 1.5rem;
+  --font-heading-weight: 700;
+  --font-label-size: 1rem;
+  --font-label-weight: 500;
+  
+  /* Design System Layout */
+  --grid-unit: 12px;
+  --padding-large: 24px;
+  --spacing-generous: 32px;
+  
+  /* Design System Effects */
+  --drop-shadow-subtle: 0 2px 4px rgba(0, 0, 0, 0.1);
+  --gloss-soft: linear-gradient(135deg, rgba(255, 255, 255, 0.1) 0%, rgba(255, 255, 255, 0.05) 100%);
+  --highlight-gentle: 0 0 0 1px rgba(255, 255, 255, 0.1);
+  
+  /* Design System States */
+  --hover-lift: translateY(-2px);
+  --active-scale: 0.98;
+  --focus-ring: 0 0 0 3px rgba(255, 212, 71, 0.25);
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: linear-gradient(135deg, var(--color-bg-gradient-start) 0%, var(--color-bg-gradient-end) 100%);
+  color: white;
+  font-family: system-ui, -apple-system, sans-serif;
+  min-height: 100vh;
+  margin: 0;
+  padding: 0;
+}
+
+/* Design System Utility Classes */
+.ds-pill {
+  border-radius: var(--corner-radius-pill);
+}
+
+.ds-rounded {
+  border-radius: var(--corner-radius);
+}
+
+.ds-elevation-low {
+  box-shadow: var(--elevation-low);
+}
+
+.ds-elevation-medium {
+  box-shadow: var(--elevation-medium);
+}
+
+.ds-elevation-high {
+  box-shadow: var(--elevation-high);
+}
+
+.ds-heading {
+  font-size: var(--font-heading-size);
+  font-weight: var(--font-heading-weight);
+  text-transform: uppercase;
+}
+
+.ds-label {
+  font-size: var(--font-label-size);
+  font-weight: var(--font-label-weight);
+  text-transform: uppercase;
+}
+
+.ds-gloss {
+  position: relative;
+  overflow: hidden;
+}
+
+.ds-gloss::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: var(--gloss-soft);
+  pointer-events: none;
+}
+
+.ds-hover-lift {
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.ds-hover-lift:hover {
+  transform: var(--hover-lift);
+  box-shadow: var(--elevation-medium);
+}
+
+.ds-active-scale {
+  transition: transform 0.1s ease;
+}
+
+.ds-active-scale:active {
+  transform: scale(var(--active-scale));
+}
+
+.ds-focus-ring:focus {
+  outline: none;
+  box-shadow: var(--focus-ring);
+}
+
+/* Design System Component Styles */
+.ds-topbar {
+  background: var(--color-ink);
+  border-radius: var(--corner-radius-pill);
+  padding: var(--padding-large);
+  box-shadow: var(--elevation-medium);
+}
+
+.ds-card {
+  background: rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(10px);
+  border-radius: var(--corner-radius);
+  padding: var(--padding-large);
+  box-shadow: var(--elevation-low);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.ds-card-active {
+  background: var(--color-hot-pink);
+  border: 2px solid var(--color-accent-yellow);
+}
+
+.ds-card-inactive {
+  background: var(--color-cyan);
+}
+
+.ds-hud-counter {
+  background: rgba(0, 0, 0, 0.3);
+  border-radius: var(--corner-radius-pill);
+  padding: 8px 16px;
+  color: white;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+/* Additional animations and polish */
+@keyframes pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.5; }
+}
+
+@keyframes glow {
+  0%, 100% { box-shadow: 0 0 5px rgba(255, 255, 255, 0.2); }
+  50% { box-shadow: 0 0 20px rgba(255, 255, 255, 0.4); }
+}
+
+.ds-glow {
+  animation: glow 2s ease-in-out infinite;
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.3);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 255, 255, 0.5);
+}
+
+/* Input styling */
+input[type="range"] {
+  -webkit-appearance: none;
+  appearance: none;
+  background: transparent;
+  cursor: pointer;
+}
+
+input[type="range"]::-webkit-slider-track {
+  background: rgba(255, 255, 255, 0.2);
+  height: 12px;
+  border-radius: 6px;
+}
+
+input[type="range"]::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  background: var(--color-accent-yellow);
+  height: 20px;
+  width: 20px;
+  border-radius: 50%;
+  cursor: pointer;
+  box-shadow: 0 0 10px rgba(255, 212, 71, 0.5);
+}
+
+input[type="range"]::-webkit-slider-thumb:hover {
+  box-shadow: 0 0 15px rgba(255, 212, 71, 0.8);
+}
+
+input[type="range"]::-moz-range-track {
+  background: rgba(255, 255, 255, 0.2);
+  height: 12px;
+  border-radius: 6px;
+  border: none;
+}
+
+input[type="range"]::-moz-range-thumb {
+  background: var(--color-accent-yellow);
+  height: 20px;
+  width: 20px;
+  border-radius: 50%;
+  cursor: pointer;
+  border: none;
+  box-shadow: 0 0 10px rgba(255, 212, 71, 0.5);
+}
+
+/* Button hover effects */
+button:hover {
+  transform: translateY(-1px);
+  box-shadow: var(--elevation-medium);
+}
+
+button:active {
+  transform: translateY(0);
+  box-shadow: var(--elevation-low);
+}
+
+/* Link hover effects */
+a:hover {
+  color: var(--color-accent-yellow) !important;
+  text-shadow: 0 0 8px rgba(255, 212, 71, 0.5);
 }

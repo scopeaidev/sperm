@@ -2,6 +2,9 @@
 
 import { useState, useEffect } from 'react';
 import dynamic from 'next/dynamic';
+import TopBar from '@/components/TopBar';
+import Card from '@/components/Card';
+import HUD from '@/components/HUD';
 import { SpermRacer } from '@/lib/types';
 
 // Dynamically import components
@@ -61,156 +64,223 @@ export default function TestRace3DPage() {
   };
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-gray-900 via-black to-gray-900 text-white p-8">
-      <div className="max-w-7xl mx-auto">
-        <h1 className="text-6xl font-bold text-center mb-2 bg-gradient-to-r from-white to-gray-300 bg-clip-text text-transparent">
-          🏁 SPERM RACE 🏁
-        </h1>
-        <p className="text-center text-gray-400 mb-8 text-xl">
-          Watch colorful sperm race through lanes at high speed!
-        </p>
+    <div className="min-h-screen">
+      {/* Top Bar */}
+      <div className="sticky top-0 z-50 p-4">
+        <TopBar
+          title="🏁 3D Sperm Race"
+          subtitle="Watch colorful sperm race through lanes at high speed!"
+        />
+      </div>
+
+      <div className="max-w-7xl mx-auto px-4 py-8">
 
         {gameState === 'setup' ? (
-          <div className="bg-white/10 backdrop-blur-md rounded-2xl p-8 mb-8 border border-white/20">
-            <h2 className="text-3xl font-bold mb-6">🎮 Start Your Race</h2>
-            
-            <div className="mb-8">
-              <label className="block text-xl mb-3">
-                Number of Racers: <span className="text-cyan-400 font-bold">{numRacers}</span>
-              </label>
-              <input
-                type="range"
-                min="10"
-                max="1000"
-                step="10"
-                value={numRacers}
-                onChange={(e) => setNumRacers(parseInt(e.target.value))}
-                className="w-full h-3 bg-white/20 rounded-lg appearance-none cursor-pointer"
-              />
-              <div className="flex justify-between text-sm text-gray-400 mt-2">
-                <span>10</span>
-                <span>1000</span>
+          <Card
+            title="🎮 Start Your Race"
+            background="active"
+            className="text-center mb-8"
+          >
+            <div className="flex flex-col gap-8">
+              <div>
+                <label className="ds-label text-white/90 mb-4 block">
+                  Number of Racers: <span className="text-cyan font-bold">{numRacers}</span>
+                </label>
+                <input
+                  type="range"
+                  min="10"
+                  max="1000"
+                  step="10"
+                  value={numRacers}
+                  onChange={(e) => setNumRacers(parseInt(e.target.value))}
+                  className="ds-focus-ring w-full h-3 bg-white/20 rounded-xl appearance-none cursor-pointer outline-none"
+                />
+                <div className="flex justify-between text-sm text-white/60 mt-2">
+                  <span>10</span>
+                  <span>1000</span>
+                </div>
               </div>
-            </div>
 
-            <button
-              onClick={startTestRace}
-              className="w-full bg-gradient-to-r from-green-500 to-emerald-600 hover:from-green-600 hover:to-emerald-700 text-white font-bold py-6 px-8 rounded-xl text-2xl transition-all transform hover:scale-105 shadow-2xl"
-            >
-              🚀 START 3D RACE!
-            </button>
+              <button 
+                onClick={startTestRace}
+                className="ds-pill ds-elevation-high ds-hover-lift ds-active-scale ds-focus-ring w-full bg-gradient-to-r from-green-500 to-green-700 text-white font-bold py-6 px-8 text-2xl border-none cursor-pointer transition-all"
+              >
+                🚀 START 3D RACE!
+              </button>
 
-            <div className="mt-8 p-6 bg-gradient-to-r from-gray-800/50 to-gray-700/50 rounded-lg border border-gray-600/30">
-              <h3 className="font-bold mb-3 text-xl">🏁 Race Features:</h3>
-              <ul className="space-y-2 text-gray-300">
-                <li>🎥 <strong>Dynamic Camera</strong> - Follows the race action left to right</li>
-                <li>🌊 <strong>Realistic Swimming</strong> - Wavy tail motion at high speed</li>
-                <li>⚫ <strong>Black Grunge Background</strong> - Dramatic racing environment</li>
-                <li>⚪ <strong>White Lane Rails</strong> - Clear track boundaries</li>
-                <li>🎨 <strong>Colorful Sperm</strong> - Each racer has unique vibrant color</li>
-                <li>⚡ <strong>Fast-Paced Action</strong> - High-speed racing across long track</li>
-              </ul>
+              <Card
+                title="🏁 Race Features"
+                background="inactive"
+                className="text-left"
+              >
+                <ul className="flex flex-col gap-3 text-white/80 p-0 m-0 list-none">
+                  <li className="flex items-center gap-3">
+                    <span>🎥</span>
+                    <span><strong>Dynamic Camera</strong> - Follows the race action left to right</span>
+                  </li>
+                  <li className="flex items-center gap-3">
+                    <span>🌊</span>
+                    <span><strong>Realistic Swimming</strong> - Wavy tail motion at high speed</span>
+                  </li>
+                  <li className="flex items-center gap-3">
+                    <span>⚫</span>
+                    <span><strong>Black Grunge Background</strong> - Dramatic racing environment</span>
+                  </li>
+                  <li className="flex items-center gap-3">
+                    <span>⚪</span>
+                    <span><strong>White Lane Rails</strong> - Clear track boundaries</span>
+                  </li>
+                  <li className="flex items-center gap-3">
+                    <span>🎨</span>
+                    <span><strong>Colorful Sperm</strong> - Each racer has unique vibrant color</span>
+                  </li>
+                  <li className="flex items-center gap-3">
+                    <span>⚡</span>
+                    <span><strong>Fast-Paced Action</strong> - High-speed racing across long track</span>
+                  </li>
+                </ul>
+              </Card>
             </div>
-          </div>
+          </Card>
         ) : null}
 
         {gameState === 'racing' && (
-          <div className="space-y-6">
-            <div className="bg-white/10 backdrop-blur-md rounded-2xl p-6 border border-white/20">
-              <div className="flex justify-between items-center">
-                <div>
-                  <h2 className="text-3xl font-bold mb-2">🏁 Race in Progress</h2>
-                  <div className="flex gap-6 text-lg">
-                    <div>
-                      <span className="text-gray-400">Racers:</span>
-                      <span className="ml-2 font-bold text-cyan-400">{racers.length}</span>
-                    </div>
-                    <div>
-                      <span className="text-gray-400">Status:</span>
-                      <span className="ml-2 font-bold text-green-400">🏃 RACING!</span>
-                    </div>
-                  </div>
-                </div>
-              </div>
-            </div>
+          <div style={{ display: 'flex', flexDirection: 'column', gap: '24px' }}>
+            <Card
+              title="🏁 Race in Progress"
+              background="active"
+            >
+              <HUD
+                items={[
+                  {
+                    type: 'badge',
+                    label: 'Racers',
+                    value: racers.length,
+                  },
+                  {
+                    type: 'coin',
+                    label: 'Status',
+                    value: '🏃 RACING!',
+                  },
+                ]}
+                style={{ justifyContent: 'center' }}
+              />
+            </Card>
 
-            {/* Race Track */}
-            <div className="bg-black/50 backdrop-blur-md rounded-2xl p-4 border border-gray-700/50">
+            <Card
+              title="3D Race Track"
+              background="inactive"
+              style={{ padding: '16px' }}
+            >
               <RaceTrack
                 racers={racers}
                 isRacing={true}
                 onRaceComplete={handleRaceComplete}
               />
-            </div>
+            </Card>
 
-            {/* Racer List */}
-            <div className="bg-white/10 backdrop-blur-md rounded-2xl p-6 border border-white/20">
-              <h3 className="text-2xl font-bold mb-4">🏃 Racers</h3>
-              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3">
+            <Card
+              title="🏃 Racers"
+              background="inactive"
+            >
+              <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(250px, 1fr))', gap: '12px' }}>
                 {racers.map((racer, i) => (
-                  <div
-                    key={i}
-                    className="flex items-center gap-3 bg-white/5 rounded-lg p-4 border border-white/10"
+                  <div 
+                    key={i} 
+                    style={{ 
+                      display: 'flex', 
+                      alignItems: 'center', 
+                      gap: '12px', 
+                      padding: '12px', 
+                      background: 'rgba(255, 255, 255, 0.1)', 
+                      borderRadius: '12px' 
+                    }}
                   >
-                    <div
-                      className="w-10 h-10 rounded-full shadow-lg"
+                    <div 
                       style={{ 
+                        width: '40px', 
+                        height: '40px', 
+                        borderRadius: '50%', 
                         backgroundColor: racer.color,
                         boxShadow: `0 0 20px ${racer.color}`
-                      }}
+                      }} 
                     />
-                    <div className="flex-1 min-w-0">
-                      <div className="text-sm font-mono truncate font-bold">
+                    <div style={{ flex: 1, minWidth: 0 }}>
+                      <div style={{ fontSize: '14px', fontFamily: 'monospace', fontWeight: 'bold', color: 'white', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
                         {racer.walletAddress}
                       </div>
-                      <div className="text-xs text-gray-400">
+                      <div style={{ fontSize: '12px', color: 'rgba(255, 255, 255, 0.6)' }}>
                         Lane {racer.lane + 1} • {racer.progress.toFixed(1)}%
                       </div>
                     </div>
                     {racer.finished && (
-                      <div className="text-green-400 text-2xl">✓</div>
+                      <div style={{ color: '#4caf50', fontSize: '24px' }}>✓</div>
                     )}
                   </div>
                 ))}
               </div>
-            </div>
+            </Card>
           </div>
         )}
 
         {gameState === 'complete' && winner && (
-          <div className="bg-gradient-to-r from-yellow-500/20 to-orange-500/20 backdrop-blur-md rounded-2xl p-8 border-2 border-yellow-400/50 text-center">
-            <h2 className="text-5xl font-bold mb-4">🏆 RACE COMPLETE! 🎉</h2>
-            <p className="text-2xl mb-6">
-              Winner: <span className="font-mono text-yellow-400 font-bold">{winner}</span>
-            </p>
-            <button
-              onClick={resetGame}
-              className="bg-gradient-to-r from-blue-500 to-purple-600 hover:from-blue-600 hover:to-purple-700 text-white font-bold py-4 px-12 rounded-xl text-xl transition-all transform hover:scale-105 shadow-xl"
-            >
-              🔄 Start Another Race
-            </button>
-          </div>
+          <Card
+            title="🏆 RACE COMPLETE! 🎉"
+            background="active"
+            className="text-center"
+            style={{ marginBottom: '32px' }}
+          >
+            <div style={{ display: 'flex', flexDirection: 'column', gap: '24px' }}>
+              <p className="ds-heading" style={{ color: '#ffc107', margin: 0 }}>
+                Winner: <span style={{ fontFamily: 'monospace' }}>{winner}</span>
+              </p>
+              <button
+                onClick={resetGame}
+                className="ds-pill ds-elevation-high ds-hover-lift ds-active-scale ds-focus-ring"
+                style={{
+                  background: 'linear-gradient(135deg, #2196f3 0%, #1976d2 100%)',
+                  color: 'white',
+                  fontWeight: 'bold',
+                  padding: '16px 48px',
+                  fontSize: '20px',
+                  border: 'none',
+                  cursor: 'pointer',
+                  transition: 'all 0.2s ease'
+                }}
+              >
+                🔄 Start Another Race
+              </button>
+            </div>
+          </Card>
         )}
 
-        <div className="mt-8 text-center">
-          <a
-            href="/test-race"
-            className="text-blue-400 hover:text-blue-300 underline mr-6"
+        <div style={{ display: 'flex', justifyContent: 'center', gap: '24px', marginBottom: '32px' }}>
+          <a 
+            href="/test-race" 
+            className="ds-label"
+            style={{ color: '#42C6F0', textDecoration: 'underline' }}
           >
             ← 2D Race (Simple)
           </a>
-          <a
-            href="/"
-            className="text-blue-400 hover:text-blue-300 underline"
+          <a 
+            href="/" 
+            className="ds-label"
+            style={{ color: '#42C6F0', textDecoration: 'underline' }}
           >
             ← Back to Main Page
           </a>
         </div>
 
-        <div className="mt-8 p-6 bg-white/5 backdrop-blur-md rounded-xl border border-white/10 text-center text-sm text-gray-400">
-          <p>💡 <strong>Tip:</strong> The camera automatically follows the leading racer!</p>
-          <p className="mt-2">Use your mouse to rotate the view while racing</p>
-        </div>
+        <Card
+          title="💡 Tips"
+          background="inactive"
+          className="text-center"
+        >
+          <div style={{ display: 'flex', flexDirection: 'column', gap: '8px', color: 'rgba(255, 255, 255, 0.8)' }}>
+            <p><strong>Camera:</strong> Automatically follows the leading racer!</p>
+            <p><strong>Controls:</strong> Use your mouse to rotate the view while racing</p>
+          </div>
+        </Card>
       </div>
     </div>
   );

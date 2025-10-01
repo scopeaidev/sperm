@@ -2,6 +2,9 @@
 
 import { useState, useEffect } from 'react';
 import RaceTrack from '@/components/RaceTrack';
+import TopBar from '@/components/TopBar';
+import Card from '@/components/Card';
+import HUD from '@/components/HUD';
 import { SpermRacer, Race } from '@/lib/types';
 import { initializeRacers } from '@/lib/raceEngine';
 
@@ -120,56 +123,58 @@ export default function Home() {
   }, []);
 
   return (
-    <div className="min-h-screen bg-gradient-to-b from-gray-900 to-black text-white">
-      {/* Header */}
-      <header className="border-b border-gray-800 bg-gray-900/50 backdrop-blur-sm sticky top-0 z-50">
-        <div className="container mx-auto px-4 py-4 flex justify-between items-center">
-          <h1 className="text-3xl font-bold bg-gradient-to-r from-purple-400 to-pink-600 bg-clip-text text-transparent">
-            🏁 Sperm Race Game
-          </h1>
-          <div className="text-sm text-gray-400">
-            Auto-racing all token holders every 30 minutes
-          </div>
-        </div>
-      </header>
+    <div className="min-h-screen">
+      {/* Top Bar */}
+      <div className="sticky top-0 z-50 p-4">
+        <TopBar
+          title="🏁 Sperm Race Game"
+          subtitle="Auto-racing all token holders every 30 minutes"
+        />
+      </div>
 
-      <main className="container mx-auto px-4 py-8">
+      <main className="max-w-6xl mx-auto px-4 py-8">
         {/* Race Info Section */}
-        <div className="mb-8 bg-gray-800/50 rounded-lg p-6 backdrop-blur-sm">
-          <div className="flex justify-between items-center mb-4">
-            <div>
-              <h2 className="text-2xl font-bold mb-2">
-                {currentRace ? `Race #${currentRace.race_number}` : 'No Active Race'}
-              </h2>
-              {currentRace && currentRace.status === 'scheduled' && (
-                <p className="text-lg text-gray-300">
-                  Next race in: <span className="font-mono text-green-400">{timeUntilRace}</span>
-                </p>
-              )}
-              {currentRace && currentRace.status === 'in_progress' && (
-                <p className="text-lg text-yellow-400 animate-pulse">🏁 Race in Progress!</p>
-              )}
-            </div>
-
-            <div className="text-right">
-              <div className="text-sm text-gray-400 mb-2">
-                Automatic snapshot before each race
+        <Card
+          title={currentRace ? `Race #${currentRace.race_number}` : 'No Active Race'}
+          background="active"
+          className="text-center mb-8"
+        >
+          <div className="flex flex-col gap-4">
+            {currentRace && currentRace.status === 'scheduled' && (
+              <div className="ds-label text-white/90">
+                Next race in: <span className="font-mono text-green-400">{timeUntilRace}</span>
               </div>
-              {currentRace && (
-                <div className="text-lg font-bold text-purple-400">
-                  {currentRace.total_participants} Token Holders Racing
-                </div>
-              )}
-            </div>
+            )}
+            {currentRace && currentRace.status === 'in_progress' && (
+              <div className="ds-label text-yellow-400 animate-ds-pulse">
+                🏁 Race in Progress!
+              </div>
+            )}
+            
+            <HUD 
+              items={[
+                {
+                  type: 'badge',
+                  label: 'Race',
+                  value: currentRace ? `#${currentRace.race_number}` : 'N/A',
+                },
+                {
+                  type: 'coin',
+                  label: 'Participants',
+                  value: currentRace?.total_participants || 0,
+                },
+              ]} 
+              className="justify-center"
+            />
+            
+            {currentRace && (
+              <div className="text-sm text-white/80 bg-blue-500/10 border border-blue-500/30 rounded-xl p-3">
+                <p className="font-semibold text-blue-300 mb-1">ℹ️ How it works:</p>
+                <p>All wallet addresses holding your token are automatically entered into each race. No registration needed!</p>
+              </div>
+            )}
           </div>
-
-          {currentRace && (
-            <div className="text-sm text-gray-400 bg-blue-500/10 border border-blue-500/30 rounded p-3 mt-4">
-              <p className="font-semibold text-blue-300 mb-1">ℹ️ How it works:</p>
-              <p>All wallet addresses holding your token are automatically entered into each race. No registration needed!</p>
-            </div>
-          )}
-        </div>
+        </Card>
 
         {/* Race Track */}
         {racers.length > 0 && (
@@ -181,68 +186,81 @@ export default function Home() {
             />
 
             {winner && (
-              <div className="mt-4 p-4 bg-yellow-500/20 border-2 border-yellow-500 rounded-lg text-center">
-                <h3 className="text-2xl font-bold text-yellow-400">🏆 Winner!</h3>
-                <p className="font-mono mt-2">{winner}</p>
-              </div>
+              <Card
+                title="🏆 Winner!"
+                background="active"
+                className="text-center mt-4"
+                style={{ background: 'rgba(255, 193, 7, 0.2)', border: '2px solid #ffc107' }}
+              >
+                <p className="font-mono text-white m-0">{winner}</p>
+              </Card>
             )}
           </div>
         )}
 
         {/* Stats Grid */}
-        <div className="grid md:grid-cols-2 gap-8">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
           {/* Leaderboard */}
-          <div className="bg-gray-800/50 rounded-lg p-6 backdrop-blur-sm">
-            <h3 className="text-xl font-bold mb-4 flex items-center">
-              <span className="mr-2">🏆</span> Leaderboard
-            </h3>
-            <div className="space-y-2">
+          <Card
+            title="🏆 Leaderboard"
+            background="inactive"
+          >
+            <div className="flex flex-col gap-2">
               {leaderboard.map((entry, index) => (
-                <div key={index} className="flex justify-between items-center p-3 bg-gray-700/50 rounded">
+                <div 
+                  key={index} 
+                  className="flex justify-between items-center p-3 bg-white/10 rounded-xl"
+                >
                   <div className="flex items-center gap-3">
-                    <span className="font-bold text-lg">{index + 1}</span>
-                    <span className="font-mono text-sm">
+                    <span className="font-bold text-lg text-white">
+                      {index + 1}
+                    </span>
+                    <span className="font-mono text-sm text-white/90">
                       {entry.wallet_address.slice(0, 4)}...{entry.wallet_address.slice(-4)}
                     </span>
                   </div>
                   <div className="text-right">
-                    <div className="text-green-400 font-bold">{entry.total_wins} wins</div>
-                    <div className="text-xs text-gray-400">{entry.win_percentage}%</div>
+                    <div className="text-green-400 font-bold">
+                      {entry.total_wins} wins
+                    </div>
+                    <div className="text-xs text-white/60">
+                      {entry.win_percentage}%
+                    </div>
                   </div>
                 </div>
               ))}
             </div>
-          </div>
+          </Card>
 
           {/* Recent Races */}
-          <div className="bg-gray-800/50 rounded-lg p-6 backdrop-blur-sm">
-            <h3 className="text-xl font-bold mb-4 flex items-center">
-              <span className="mr-2">📜</span> Recent Races
-            </h3>
-            <div className="space-y-2">
+          <Card
+            title="📜 Recent Races"
+            background="inactive"
+          >
+            <div className="flex flex-col gap-2">
               {raceHistory.map((race, index) => (
-                <div key={index} className="p-3 bg-gray-700/50 rounded">
+                <div key={index} className="p-3 bg-white/10 rounded-xl">
                   <div className="flex justify-between items-center mb-1">
-                    <span className="font-bold">Race #{race.race_number}</span>
-                    <span className="text-xs text-gray-400">
+                    <span className="font-bold text-white">Race #{race.race_number}</span>
+                    <span className="text-xs text-white/60">
                       {new Date(race.end_time).toLocaleString()}
                     </span>
                   </div>
                   {race.winner_wallet_address && (
-                    <div className="text-sm">
+                    <div className="text-sm mb-1">
                       <span className="text-yellow-400">Winner: </span>
-                      <span className="font-mono text-xs">
+                      <span className="font-mono text-xs text-white/90">
                         {race.winner_wallet_address.slice(0, 4)}...{race.winner_wallet_address.slice(-4)}
                       </span>
                     </div>
                   )}
-                  <div className="text-xs text-gray-400 mt-1">
+                  <div className="text-xs text-white/60">
                     {race.total_participants} participants
                   </div>
                 </div>
               ))}
             </div>
-          </div>
+          </Card>
         </div>
       </main>
     </div>
