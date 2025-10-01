@@ -303,14 +303,14 @@ export default function RaceTrack3DComponent({ racers, isRacing, onRaceComplete 
 
   if (error) {
     return (
-      <div className="w-full h-[700px] bg-black rounded-lg overflow-hidden border-2 border-red-500/30 flex items-center justify-center">
+      <div className="w-full h-[700px] flex items-center justify-center">
         <div className="text-red-400 text-xl">Error: {error}</div>
       </div>
     );
   }
 
   return (
-    <div className="w-full h-[700px] bg-black rounded-lg overflow-hidden border-2 border-purple-500/30">
+    <div className="w-full h-[700px]">
       <Canvas
         shadows
         gl={{ antialias: true, alpha: false }}

@@ -93,25 +93,25 @@ export default function AdminPage() {
   };
 
   return (
-    <div className="min-h-screen bg-gradient-to-b from-gray-900 to-black text-white p-8">
-      <div className="max-w-4xl mx-auto">
-        <h1 className="text-4xl font-bold mb-8 bg-gradient-to-r from-purple-400 to-pink-600 bg-clip-text text-transparent">
-          🔧 Admin Panel
+    <div className="min-h-screen bg-candy-gradient">
+      <div className="max-w-4xl mx-auto p-8">
+        <h1 className="text-4xl font-black mb-8 text-candy-bold text-candy-black text-candy-glow">
+          🔧 ADMIN PANEL
         </h1>
 
-        <div className="bg-gray-800/50 rounded-lg p-6 backdrop-blur-sm mb-6">
-          <h2 className="text-2xl font-bold mb-4">Race Management</h2>
+        <div className="candy-card p-6 mb-6 shadow-candy-medium">
+          <h2 className="text-2xl candy-title mb-4">RACE MANAGEMENT</h2>
           
           <div className="space-y-4">
             <div>
               <button
                 onClick={handleScheduleRace}
                 disabled={loading}
-                className="w-full px-6 py-3 bg-purple-600 hover:bg-purple-700 rounded-lg font-bold transition-all disabled:opacity-50 disabled:cursor-not-allowed"
+                className="w-full candy-button disabled:opacity-50 disabled:cursor-not-allowed"
               >
-                {loading ? 'Processing...' : 'Schedule New Race'}
+                {loading ? 'PROCESSING...' : 'SCHEDULE NEW RACE'}
               </button>
-              <p className="text-sm text-gray-400 mt-2">
+              <p className="text-sm text-candy-black mt-2 font-bold">
                 Creates a new race scheduled for the next interval (default: 30 minutes)
               </p>
             </div>
@@ -120,11 +120,11 @@ export default function AdminPage() {
               <button
                 onClick={handleStartScheduled}
                 disabled={loading}
-                className="w-full px-6 py-3 bg-green-600 hover:bg-green-700 rounded-lg font-bold transition-all disabled:opacity-50 disabled:cursor-not-allowed"
+                className="w-full candy-button-secondary disabled:opacity-50 disabled:cursor-not-allowed"
               >
-                {loading ? 'Processing...' : 'Start Scheduled Races (Auto-Snapshot)'}
+                {loading ? 'PROCESSING...' : 'START SCHEDULED RACES (AUTO-SNAPSHOT)'}
               </button>
-              <p className="text-sm text-gray-400 mt-2">
+              <p className="text-sm text-candy-black mt-2 font-bold">
                 Automatically takes a snapshot of all token holders and starts the race
               </p>
             </div>
@@ -133,11 +133,11 @@ export default function AdminPage() {
               <button
                 onClick={handleViewScheduled}
                 disabled={loading}
-                className="w-full px-6 py-3 bg-blue-600 hover:bg-blue-700 rounded-lg font-bold transition-all disabled:opacity-50 disabled:cursor-not-allowed"
+                className="w-full candy-pill disabled:opacity-50 disabled:cursor-not-allowed"
               >
-                {loading ? 'Processing...' : 'View Scheduled Races'}
+                {loading ? 'PROCESSING...' : 'VIEW SCHEDULED RACES'}
               </button>
-              <p className="text-sm text-gray-400 mt-2">
+              <p className="text-sm text-candy-black mt-2 font-bold">
                 Shows all upcoming scheduled races
               </p>
             </div>
@@ -145,17 +145,17 @@ export default function AdminPage() {
         </div>
 
         {message && (
-          <div className="bg-gray-800/50 rounded-lg p-6 backdrop-blur-sm">
-            <h3 className="text-xl font-bold mb-2">Result:</h3>
-            <pre className="text-sm text-gray-300 whitespace-pre-wrap overflow-x-auto">
+          <div className="candy-card p-6 shadow-candy-medium">
+            <h3 className="text-xl candy-title mb-2">RESULT:</h3>
+            <pre className="text-sm text-candy-black font-bold whitespace-pre-wrap overflow-x-auto">
               {message}
             </pre>
           </div>
         )}
 
-        <div className="mt-8 bg-yellow-500/20 border-2 border-yellow-500 rounded-lg p-6">
-          <h3 className="text-xl font-bold mb-2 text-yellow-400">⚠️ How It Works</h3>
-          <ul className="list-disc list-inside space-y-2 text-sm">
+        <div className="mt-8 bg-candy-yellow/20 border-2 border-candy-yellow rounded-candy p-6">
+          <h3 className="text-xl candy-title mb-2 text-candy-black">⚠️ HOW IT WORKS</h3>
+          <ul className="list-disc list-inside space-y-2 text-sm text-candy-black font-bold">
             <li><strong>Schedule a race</strong> - Creates a race scheduled for the next 30-minute interval</li>
             <li><strong>Automatic snapshot</strong> - Right before the race starts, the system queries the blockchain for ALL wallet addresses holding your token</li>
             <li><strong>Auto-registration</strong> - All token holders are automatically entered into the race (no user action needed)</li>

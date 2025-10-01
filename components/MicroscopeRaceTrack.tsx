@@ -15,7 +15,7 @@ export default function MicroscopeRaceTrack({ racers, isRacing, onRaceComplete }
   const [currentRacers, setCurrentRacers] = useState<SpermRacer[]>(racers);
   const lastTimeRef = useRef<number>(Date.now());
   const cameraXRef = useRef<number>(0);
-  const animationFrameRef = useRef<number>();
+  const animationFrameRef = useRef<number | undefined>(undefined);
 
   // Track dimensions
   const TRACK_LENGTH = 5000; // Very long track
@@ -334,7 +334,7 @@ export default function MicroscopeRaceTrack({ racers, isRacing, onRaceComplete }
         ref={canvasRef}
         width={VIEWPORT_WIDTH}
         height={VIEWPORT_HEIGHT}
-        className="w-full border-4 border-gray-900 rounded-lg shadow-2xl bg-black"
+        className="w-full"
         style={{ imageRendering: 'auto' }}
       />
     </div>

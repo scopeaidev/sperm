@@ -10,7 +10,7 @@ import { updateRacerPosition } from '@/lib/raceEngine';
 function SpermCell({ racer, trackPath }: { racer: SpermRacer; trackPath: THREE.CatmullRomCurve3 }) {
   const groupRef = useRef<THREE.Group>(null);
   const tailPoints = useRef<THREE.Vector3[]>([]);
-  const tailLineRef = useRef<THREE.Line>(null);
+  const tailLineRef = useRef<any>(null);
 
   useFrame((state) => {
     if (!groupRef.current) return;
@@ -86,8 +86,8 @@ function SpermCell({ racer, trackPath }: { racer: SpermRacer; trackPath: THREE.C
       </mesh>
 
       {/* Midpiece - connecting section */}
-      <mesh position={[-0.5, 0, 0]} castShadow>
-        <cylinderGeometry args={[0.15, 0.1, 0.6, 8]} rotation={[0, 0, Math.PI / 2]} />
+      <mesh position={[-0.5, 0, 0]} rotation={[0, 0, Math.PI / 2]} castShadow>
+        <cylinderGeometry args={[0.15, 0.1, 0.6, 8]} />
         <meshStandardMaterial
           color={racer.color}
           emissive={racer.color}
@@ -185,6 +185,7 @@ function FloatingParticles({ trackPath }: { trackPath: THREE.CatmullRomCurve3 })
       <bufferGeometry>
         <bufferAttribute
           attach="attributes-position"
+          args={[particles, 3]}
           count={particles.length / 3}
           array={particles}
           itemSize={3}
@@ -364,7 +365,7 @@ export default function WombRaceTrack({ racers, isRacing, onRaceComplete }: Womb
   }, [isRacing, onRaceComplete]);
 
   return (
-    <div className="w-full h-[700px] bg-gradient-to-b from-pink-950 to-red-950 rounded-lg overflow-hidden border-2 border-pink-500/30 shadow-2xl">
+    <div className="w-full h-[700px]">
       <Canvas
         shadows
         camera={{ position: [0, 8, -15], fov: 75 }}

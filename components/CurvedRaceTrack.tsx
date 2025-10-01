@@ -1,14 +1,7 @@
 'use client';
 
 import { useRef, useEffect, useState } from 'react';
-
-interface SpermRacer {
-  id: string;
-  name: string;
-  color: string;
-  speed: number;
-  lane: number;
-}
+import { SpermRacer } from '@/lib/types';
 
 interface CurvedRaceTrackProps {
   racers: SpermRacer[];
@@ -18,7 +11,7 @@ interface CurvedRaceTrackProps {
 
 interface SpermState {
   id: string;
-  name: string;
+  walletAddress: string;
   color: string;
   speed: number;
   progress: number; // 0-1 along the track
@@ -50,7 +43,7 @@ interface TrackPoint {
 export default function CurvedRaceTrack({ racers, isRacing, onRaceComplete }: CurvedRaceTrackProps) {
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const [spermStates, setSpermStates] = useState<SpermState[]>([]);
-  const animationFrameRef = useRef<number>();
+  const animationFrameRef = useRef<number | undefined>(undefined);
   const cameraXRef = useRef<number>(0);
   const cameraYRef = useRef<number>(0);
   const cameraZoomRef = useRef<number>(0.8); // Fixed zoom to see all paths
@@ -1025,7 +1018,7 @@ export default function CurvedRaceTrack({ racers, isRacing, onRaceComplete }: Cu
 
     sorted.slice(0, 5).forEach((sperm, i) => {
       ctx.fillStyle = sperm.color;
-      const displayName = sperm.name ? sperm.name.substring(0, 15) : `Racer ${i + 1}`;
+      const displayName = sperm.walletAddress ? sperm.walletAddress.substring(0, 15) : `Racer ${i + 1}`;
       ctx.fillText(`${i + 1}. ${displayName}`, VIEWPORT_WIDTH - 30, 105 + i * 35);
     });
     ctx.restore();
@@ -1082,7 +1075,7 @@ export default function CurvedRaceTrack({ racers, isRacing, onRaceComplete }: Cu
         ref={canvasRef}
         width={VIEWPORT_WIDTH}
         height={VIEWPORT_HEIGHT}
-        className="w-full border-4 border-gray-900 rounded-lg shadow-2xl bg-black"
+        className="w-full"
       />
     </div>
   );

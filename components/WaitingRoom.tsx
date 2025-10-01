@@ -31,7 +31,7 @@ interface WaitingSpermState {
 export default function WaitingRoom({ racers, roundNumber, countdown, onCountdownComplete }: WaitingRoomProps) {
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const [spermStates, setSpermStates] = useState<WaitingSpermState[]>([]);
-  const animationFrameRef = useRef<number>();
+  const animationFrameRef = useRef<number | undefined>(undefined);
 
   const VIEWPORT_WIDTH = 1400;
   const VIEWPORT_HEIGHT = 800;
@@ -218,7 +218,7 @@ export default function WaitingRoom({ racers, roundNumber, countdown, onCountdow
         ref={canvasRef}
         width={VIEWPORT_WIDTH}
         height={VIEWPORT_HEIGHT}
-        className="border-4 border-white/20 rounded-lg shadow-2xl"
+        className="w-full"
       />
     </div>
   );

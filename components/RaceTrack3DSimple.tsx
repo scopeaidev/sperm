@@ -234,7 +234,7 @@ export default function RaceTrack3DSimple({ racers, isRacing, onRaceComplete }: 
   }, [isRacing, onRaceComplete]);
 
   return (
-    <div className="w-full h-[700px] bg-black rounded-lg overflow-hidden border-2 border-purple-500/30">
+    <div className="w-full h-[700px]">
       <Canvas
         shadows
         camera={{ position: [0, 6, -10], fov: 70 }}

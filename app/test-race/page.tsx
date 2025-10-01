@@ -46,22 +46,22 @@ export default function TestRacePage() {
   };
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-purple-900 via-blue-900 to-indigo-900 text-white p-8">
-      <div className="max-w-7xl mx-auto">
-        <h1 className="text-5xl font-bold text-center mb-2">
-          🏁 Test Race Mode 🏁
+    <div className="min-h-screen bg-candy-gradient">
+      <div className="max-w-7xl mx-auto p-8">
+        <h1 className="text-5xl font-black text-center mb-2 text-candy-bold text-candy-black text-candy-glow">
+          🏁 TEST RACE MODE 🏁
         </h1>
-        <p className="text-center text-gray-300 mb-8">
+        <p className="text-center text-candy-black mb-8 text-lg font-bold">
           Test the sperm race animation without needing a database!
         </p>
 
         {!isRacing ? (
-          <div className="bg-white/10 backdrop-blur-md rounded-2xl p-8 mb-8 border border-white/20">
-            <h2 className="text-2xl font-bold mb-6">Start a Test Race</h2>
+          <div className="candy-card p-8 mb-8 shadow-candy-medium">
+            <h2 className="text-2xl candy-title mb-6">START A TEST RACE</h2>
             
             <div className="mb-6">
-              <label className="block text-lg mb-2">
-                Number of Racers: {numRacers}
+              <label className="block text-lg mb-2 text-candy-black font-bold">
+                Number of Racers: <span className="text-candy-hot-pink">{numRacers}</span>
               </label>
               <input
                 type="range"
@@ -69,9 +69,9 @@ export default function TestRacePage() {
                 max="20"
                 value={numRacers}
                 onChange={(e) => setNumRacers(parseInt(e.target.value))}
-                className="w-full h-2 bg-white/20 rounded-lg appearance-none cursor-pointer"
+                className="w-full h-2 bg-candy-black/20 rounded-lg appearance-none cursor-pointer"
               />
-              <div className="flex justify-between text-sm text-gray-400 mt-1">
+              <div className="flex justify-between text-sm text-candy-black mt-1 font-bold">
                 <span>2</span>
                 <span>20</span>
               </div>
@@ -79,14 +79,14 @@ export default function TestRacePage() {
 
             <button
               onClick={startTestRace}
-              className="w-full bg-gradient-to-r from-green-500 to-emerald-600 hover:from-green-600 hover:to-emerald-700 text-white font-bold py-4 px-8 rounded-xl text-xl transition-all transform hover:scale-105 shadow-lg"
+              className="w-full candy-button text-xl py-4 px-8"
             >
-              🚀 Start Test Race!
+              🚀 START TEST RACE!
             </button>
 
-            <div className="mt-8 p-4 bg-blue-500/20 rounded-lg border border-blue-400/30">
-              <h3 className="font-bold mb-2">ℹ️ About Test Mode</h3>
-              <ul className="text-sm space-y-1 text-gray-300">
+            <div className="mt-8 p-4 bg-candy-yellow/20 rounded-candy border-2 border-candy-yellow">
+              <h3 className="font-bold mb-2 text-candy-bold text-candy-black">ℹ️ ABOUT TEST MODE</h3>
+              <ul className="text-sm space-y-1 text-candy-black font-bold">
                 <li>• Generates fake wallet addresses</li>
                 <li>• Runs the actual race simulation</li>
                 <li>• Shows live animation</li>
